@@ -1,245 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maintenance PLTD</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Animasi loading spinner (bisa digunakan untuk hal lain) */
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-        .animate-spin-fast {
-            animation: spin 0.7s linear infinite;
-        }
-
-        /* Animasi fadeIn untuk modal */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-        .animate-fade-in-scale {
-            animation: fadeIn 0.3s ease-out forwards;
-        }
-
-        /* Animasi fadeOut untuk modal */
-        @keyframes fadeOut {
-            from {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-            to {
-                opacity: 0;
-                transform: translateY(-20px) scale(0.95);
-            }
-        }
-        .animate-fade-out-scale {
-            animation: fadeOut 0.3s ease-in forwards;
-        }
-
-        /* Animasi untuk kartu utama (memberikan efek masuk yang lembut) */
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .animate-slide-in-up {
-            animation: slideInUp 0.5s ease-out forwards;
-        }
-
-        /* Animasi Gear SVG */
-        .animate-gear-spin {
-            animation: spin 6s linear infinite; /* Animasi putar lebih lambat */
-            transform-origin: center center; /* Pastikan berputar dari tengah */
-        }
-
-        /* Animasi Kedip-kedip Cepat */
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.3; /* Sedikit lebih transparan untuk efek yang lebih jelas */
-            }
-        }
-        .animate-pulse-fast {
-            animation: pulse 1s infinite ease-in-out; /* 1 detik per siklus, lebih cepat */
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b2137">
+<meta name="description" content="Portal Operasional PLTD Selat Kapuas untuk laporan harian, monitoring BBM dan kWh, pemeriksaan temperatur, penerimaan BBM, database, dan dokumentasi foto.">
+<title>Portal Operasional | PLTD Selat Kapuas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b2137'/%3E%3Cpath d='M36 8 15 35h17l-5 21 22-31H32z' fill='%2365dfc0'/%3E%3C/svg%3E">
+<style>
+  :root{--ink:#10243b;--ink2:#516173;--deep:#0b2035;--deep2:#12304b;--mint:#49d8bc;--mint-dark:#087c6d;--bg:#f4f7f9;--white:#fff;--border:#e2eaf0;--shadow:0 17px 45px rgba(14,37,58,.07)}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}svg{display:block}.wrap{width:min(1190px,calc(100% - 52px));margin-inline:auto}
+  .nav{height:94px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}.brand-symbol{height:46px;width:46px;display:grid;place-items:center;background:#102b43;color:#6be8cd;border-radius:14px;box-shadow:0 8px 18px rgba(10,39,60,.14)}.brand-symbol svg{height:26px;width:26px}.brand-details{display:flex;flex-direction:column;gap:5px}.brand-details strong{font-weight:820;letter-spacing:-.52px;font-size:18px}.brand-details span{color:#8b99a7;font-weight:760;font-size:9px;letter-spacing:2px}.nav-right{display:flex;align-items:center;gap:22px}.nav-right a{font-size:12px;font-weight:740;text-decoration:none;color:#5e6e7d;transition:color .2s}.nav-right a:hover{color:#087e70}.unit-badge{display:flex;align-items:center;gap:9px;padding:11px 14px;background:#fff;border:1px solid #e0e9ee;border-radius:100px;font-size:11px;font-weight:760;color:#31526a;white-space:nowrap}.unit-badge i{display:block;width:8px;height:8px;background:#27bc9d;border-radius:50%;box-shadow:0 0 0 4px #d8f6ed}
+  .hero{background:linear-gradient(118deg,#0b253b 0%,#12374d 58%,#0b293d 100%);border-radius:23px;min-height:326px;position:relative;overflow:hidden;color:#fff;isolation:isolate;box-shadow:0 21px 45px rgba(9,35,56,.13)}.hero::before{content:"";position:absolute;inset:-45%;background:radial-gradient(circle at 65% 50%,rgba(75,214,189,.2),transparent 35%);pointer-events:none}.hero::after{content:"";position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(95deg,transparent 17%,black 96%);pointer-events:none}.hero-content{z-index:2;position:relative;padding:47px 52px;width:min(720px,67%)}.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:2.1px;text-transform:uppercase;color:#92dfcf;font-weight:850}.eyebrow:before{content:"";width:24px;height:2px;background:#5de0c3}.hero h1{margin:21px 0 15px;font-size:clamp(34px,3.9vw,49px);letter-spacing:-1.95px;line-height:1.14;font-weight:820}.hero h1 em{font-style:normal;color:#63e7c8}.hero p{font-size:13.4px;line-height:1.8;color:#b8d0d8;max-width:500px;margin:0}.hero-meta{display:flex;align-items:center;gap:11px;margin-top:25px;flex-wrap:wrap}.meta-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(141,216,208,.22);background:rgba(255,255,255,.055);border-radius:99px;padding:9px 13px;color:#d5eae9;font-size:10px;letter-spacing:.42px;font-weight:750}.meta-pill svg{width:13px;height:13px;color:#72e2ce}.hero-art{position:absolute;width:435px;height:300px;right:6px;bottom:-12px;z-index:1;opacity:.95}.hero-art .blink{animation:bright 3.5s ease-in-out infinite alternate}@keyframes bright{from{opacity:.3}to{opacity:1}}
+  .intro-row{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:38px 1px 20px}.section-kicker{margin:0 0 7px;color:#15917f;font-size:10px;font-weight:870;text-transform:uppercase;letter-spacing:1.9px}.intro-row h2{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.8px}.intro-row p{color:#7b8b99;margin:7px 0 0;font-size:12.3px;line-height:1.6}.section-num{display:flex;align-items:center;gap:9px;font-weight:760;font-size:10.5px;color:#80909b;white-space:nowrap}.section-num:before{content:"";height:1px;width:34px;background:#d8e4e7}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.service-card{position:relative;display:flex;min-height:254px;flex-direction:column;text-decoration:none;padding:24px 21px 20px;border-radius:17px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .22s,border-color .22s,box-shadow .22s;overflow:hidden}.service-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent,#3ac5aa);opacity:0;transition:opacity .22s}.service-card:hover{transform:translateY(-5px);box-shadow:0 22px 40px rgba(14,37,58,.13);border-color:#baded7}.service-card:hover:before{opacity:1}.service-card:focus-visible,.utility:focus-visible,.nav a:focus-visible{outline:3px solid #35c9ad;outline-offset:3px}.card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.card-icon{height:47px;width:47px;border-radius:13px;display:grid;place-items:center;background:var(--iconbg,#e7faf5);color:var(--accent,#079f88)}.card-icon svg{width:25px;height:25px}.card-chip{padding:7px 9px;border:1px solid #e8eff1;border-radius:99px;color:#7b90a1;background:#f8fafb;font-size:9px;font-weight:790;letter-spacing:.35px}.service-card h3{font-size:17px;line-height:1.3;letter-spacing:-.4px;margin:22px 0 9px;font-weight:790}.service-card p{margin:0;color:#7a8b98;font-size:11.7px;line-height:1.65;max-width:230px}.card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf1f3;margin-top:auto;padding-top:16px;gap:10px}.card-bottom span{color:#497266;font-size:10.5px;font-weight:800}.arrow{height:29px;width:29px;border-radius:9px;display:grid;place-items:center;background:#f0f7f6;color:#168a78;transition:transform .2s,background .2s}.service-card:hover .arrow{transform:translate(2px,-2px);background:#dff7f1}.arrow svg{width:16px;height:16px}
+  .resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.utility{display:flex;align-items:center;gap:18px;padding:21px 24px;border-radius:16px;text-decoration:none;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);min-height:124px;transition:transform .2s,border-color .2s,box-shadow .2s}.utility:hover{transform:translateY(-3px);border-color:#b8ded5;box-shadow:0 18px 36px rgba(14,37,58,.11)}.utility-icon{flex:none;width:58px;height:58px;border-radius:15px;display:grid;place-items:center;color:#0d8f7e;background:#e9f9f4}.utility-icon svg{width:29px;height:29px}.utility-icon.blue{background:#eaf3fc;color:#346eae}.utility-copy{min-width:0;flex:1}.utility-copy .tiny{display:block;color:#169986;font-size:9.5px;letter-spacing:1.1px;font-weight:850;text-transform:uppercase;margin-bottom:6px}.utility h3{margin:0;font-size:16px;letter-spacing:-.3px;font-weight:780}.utility p{color:#7e8d9a;font-size:11.6px;margin:6px 0 0;line-height:1.55}.utility .arrow{flex:none}
+  .notice{display:flex;align-items:flex-start;gap:13px;margin-top:29px;padding:19px 21px;background:#eaf3f5;border:1px solid #dbe9eb;border-radius:14px;color:#4c6573}.notice-icon{width:32px;height:32px;display:grid;place-items:center;flex:none;background:#dbeef1;border-radius:10px;color:#307d89}.notice-icon svg{width:17px;height:17px}.notice strong{display:block;color:#35596a;font-size:12px;margin-bottom:5px}.notice p{margin:0;font-size:11.7px;line-height:1.6}.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:30px 2px 26px;color:#8a9aa5;font-size:11px}.footer strong{color:#647b89}.footer a{color:#517f78;text-decoration:none;font-weight:800}.footer a:hover{text-decoration:underline}
+  @media(max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card{min-height:233px}.hero-art{right:-65px;opacity:.55}.hero-content{width:78%}}
+  @media(max-width:730px){.wrap{width:calc(100% - 32px)}.nav{height:80px}.nav-right>a{display:none}.hero{min-height:320px}.hero-content{width:100%;padding:38px 30px}.hero-art{right:-160px;opacity:.27}.hero h1{max-width:510px;font-size:37px}.intro-row{margin-top:31px}.resources{grid-template-columns:1fr}.footer{align-items:flex-start;flex-direction:column;gap:7px}}
+  @media(max-width:520px){.wrap{width:calc(100% - 26px)}.nav{height:73px}.brand-symbol{width:40px;height:40px;border-radius:12px}.brand-symbol svg{width:23px;height:23px}.brand-details strong{font-size:14px;letter-spacing:-.4px}.brand-details span{font-size:7.5px;letter-spacing:1.5px}.unit-badge{font-size:0;padding:11px 12px}.unit-badge i{height:9px;width:9px}.hero{border-radius:18px;min-height:304px}.hero-content{padding:31px 25px}.hero h1{font-size:34px;letter-spacing:-1.4px}.hero p{font-size:12px;line-height:1.7}.hero-meta{margin-top:20px}.meta-pill{font-size:9px}.hero-art{right:-245px;bottom:-10px;opacity:.2}.intro-row{margin-top:29px;align-items:start}.intro-row h2{font-size:21px}.intro-row p{font-size:11.2px}.section-num{display:none}.grid{grid-template-columns:1fr;gap:12px}.service-card{min-height:197px;padding:20px 20px 16px}.service-card h3{margin:16px 0 6px;font-size:17px}.service-card p{font-size:11.4px;max-width:none}.card-bottom{margin-top:13px;padding-top:12px}.card-icon{width:42px;height:42px}.card-icon svg{width:23px;height:23px}.utility{padding:18px;min-height:110px;gap:14px}.utility-icon{width:49px;height:49px}.utility-icon svg{width:25px;height:25px}.utility h3{font-size:14px}.utility p{font-size:11px}.notice{padding:16px 15px}.footer{padding:25px 2px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="bg-gray-50 min-h-screen flex flex-col items-center justify-between p-4 sm:p-6">
-
-    <div class="flex flex-col items-center justify-center w-full max-w-sm mx-auto my-auto">
-        <div id="mainCard" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg text-center w-full border border-gray-100 animate-slide-in-up">
-            <div class="flex justify-center mb-4">
-                <svg class="h-16 w-16 text-blue-500 animate-gear-spin" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-14h2v2h-2zm0 4h2v6h-2zm0 8h2v2h-2z"/>
-                    <path fill="none" d="M0 0h24v24H0z"/>
-                    <path d="M19.45 10.95l-1.91-1.91c-.45-.45-.45-1.18 0-1.63l1.91-1.91a.5.5 0 00-.35-.85L16.2 4.41a.5.5 0 00-.85.35L14.04 6.67c-.45.45-1.18.45-1.63 0l-1.91-1.91a.5.5 0 00-.85.35L8.79 7.4a.5.5 0 00.35.85L11 10.16c.45.45.45 1.18 0 1.63l-1.91 1.91a.5.5 0 00.35.85l2.6 1.74a.5.5 0 00.85-.35l1.74-2.6c.45-.45 1.18-.45 1.63 0l1.91 1.91a.5.5 0 00.85-.35l-1.74-2.6a.5.5 0 00.35-.85z"/>
-                </svg>
-            </div>
-
-            <h1 class="text-2xl font-extrabold text-gray-800 mb-4 mt-2">Selamat Datang!</h1>
-            <p class="text-base text-gray-600 mb-6">Silahkan Pilih lokasi dan jenis pekerjaan</p>
-            <p class="text-sm text-red-500 mb-6 font-semibold flex items-center justify-center **animate-pulse-fast**">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M8.257 3.341A9.954 9.954 0 0010 2a9.954 0 001.743 1.341c.42.342.618.847.533 1.348l-.076.457c-.035.209-.092.417-.17.618L9.5 10.743a1 1 0 01-1.854.195l-2.062-3.712a1 1 0 01-.19-.48l-.05-.297a.885.885 0 01.127-.588 1 1 0 01.353-.455L8.257 3.34zM12 14a2 2 0 100-4 2 2 0 000 4zM10 18a8 8 0 100-16 8 8 0 000 16z" clip-rule="evenodd" />
-                </svg>
-                ⚠️ Wajib login akun Google untuk akses ini
-            </p>
-
-            <div class="mb-5">
-                <label for="siteSelector" class="block text-left text-sm font-medium text-gray-700 mb-1">Pilih Lokasi:</label>
-                <select id="siteSelector" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200 ease-in-out">
-                    <option value="">-- Pilih Lokasi --</option>
-                    <!-- <option value="siteA">PLTD Pamaron (Bali)</option> -->
-                    <option value="siteB">PLTD Selat Kapus (Kalimantan)</option>
-                    <!-- <option value="siteC">PLTD Mangole (Maluku)</option> -->
-                </select>
-            </div>
-
-            <div class="mb-6">
-                <label for="jobSelector" class="block text-left text-sm font-medium text-gray-700 mb-1">Jenis Pekerjaan:</label>
-                <select id="jobSelector" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-200 ease-in-out">
-                    <option value="">-- Pilih Jenis Pekerjaan --</option>
-                    <option value="genset">Checklist Parameter Genset</option>
-                    <option value="kwhflow">Checklist KWH & Flow</option>
-                    <option value="laporan">Lihat Laporan</option>
-                    <option value="photo">Lihat Foto Dokumentasi</option>
-                </select>
-            </div>
-
-            <button onclick="handleSelection()" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition duration-200 ease-in-out transform active:scale-98">
-                Lanjutkan
-            </button>
-        </div>
-    </div>
-
-    <div id="confirmModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50 transition-opacity duration-300">
-        <div id="modalContent" class="bg-white p-6 rounded-xl shadow-2xl text-center w-full max-w-xs transform scale-100 opacity-100">
-            <h2 class="text-xl font-bold text-gray-800 mb-3">Konfirmasi Pilihan</h2>
-            <p id="confirmText" class="mb-5 text-gray-700 leading-relaxed"></p>
-            <div class="flex justify-center space-x-4">
-                <button onclick="proceedToLink()" class="flex-1 bg-blue-600 text-white font-medium px-5 py-2 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 transition duration-200 ease-in-out">
-                    Ya, Lanjutkan
-                </button>
-                <button onclick="closeModal()" class="flex-1 bg-gray-200 text-gray-800 font-medium px-5 py-2 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 transition duration-200 ease-in-out">
-                    Batal
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-5 py-3 rounded-xl shadow-lg z-50 hidden opacity-0 transition-opacity duration-300">
-        <p id="toastMessage" class="text-sm font-medium"></p>
-    </div>
-
-    <footer class="text-center py-4 text-gray-500 text-xs sm:text-sm">
-        &copy; SobatPower 2025. All rights reserved.
-    </footer>
-
-    <script>
-        const links = {
-            genset: {
-                // siteA: "https://docs.google.com/forms/d/e/1FAIpQLSd7QPir8-9sHktA_NE1HuWVhOfWau4D-Hic4-TaNNdO6W1tGA/viewform?usp=sharing",
-                siteB: "https://docs.google.com/forms/d/e/1FAIpQLSfqwZd98RNF-oxxBdqpP-clSDrGNb-gfLBCJGAayq5WD_9eDw/viewform?usp=dialog",
-                // siteC: "https://docs.google.com/forms/d/e/1FAIpQLScjwYIiDcfji8yzD-Um1y40mMeDrDxDtZvf3ytp7JXa5QRBOQ/viewform?usp=dialog"
-            },
-            kwhflow: {
-                // siteA: "https://docs.google.com/forms/d/e/1FAIpQLSdxDJX2QxuPvsp4fzNQ3Q7NbBr2CWgHdX4gY-t2KKUV4M5mVQ/viewform?usp=sharing",
-                siteB: "https://docs.google.com/forms/d/e/1FAIpQLScqYxGGdgmDr_yb2KHCTSBx9OUPOC0WeJR1K1b7LfD07LNkIg/viewform?usp=dialog",
-                // siteC: "https://docs.google.com/forms/d/e/1FAIpQLSewRNLk2aWC7sZ5gGarkjzRNDvsZrk9GqNlT7BG6Y5CmUgEkw/viewform?usp=dialog"
-            },
-            laporan: {
-                // siteA: "https://docs.google.com/spreadsheets/d/1xJt4j2Wnvk86uycVe1JnoYS-Xdld3gGXC8yTF7UX9ds/edit?usp=sharing",
-                siteB: "https://docs.google.com/spreadsheets/d/1gBA69tTkFiKzL5AtBeJy6ZWcpmYKkCXW1B9ijXN0xPU/edit?usp=sharing",
-                // siteC: "https://docs.google.com/spreadsheets/d/15pyM4cNXimEzWF5fw7kdHTN0Jr6pJWxMeIHdbGNlw5o/edit?usp=sharing"
-            },
-            photo: {
-                // siteA: "https://drive.google.com/drive/folders/1QVHZPN13GmB_mCrccYxKwuVtgfeX7RH9ZDhY2BWuqn1Evn948XyEseOmIMMHxcB7WvhcJufF?usp=sharing",
-                siteB: "https://drive.google.com/drive/folders/1UYirL5jYo8o__9aYuXk4m1QnUZYXEHMutboHyuMLv3jz7cTkVMRugNr0NPulgvxjGGDBX6gG?usp=sharing",
-                // siteC: "https://drive.google.com/drive/folders/1wEvTQYLxP4j6JXM_bvweMxU9Hqc5pSvegYbjug6oHnU0aT_6XcTxby6W9q0f9Dp85XyQmQel?usp=sharing"
-            }
-        };
-
-        let selectedURL = '';
-        const confirmModal = document.getElementById("confirmModal");
-        const modalContent = document.getElementById("modalContent");
-        const confirmText = document.getElementById("confirmText");
-        const siteSelector = document.getElementById("siteSelector");
-        const jobSelector = document.getElementById("jobSelector");
-        const toastNotification = document.getElementById("toastNotification");
-        const toastMessage = document.getElementById("toastMessage");
-
-        function showToast(message) {
-            toastMessage.textContent = message;
-            toastNotification.classList.remove("hidden");
-            void toastNotification.offsetWidth;
-            toastNotification.classList.add("opacity-100");
-
-            setTimeout(() => {
-                toastNotification.classList.remove("opacity-100");
-                setTimeout(() => {
-                    toastNotification.classList.add("hidden");
-                }, 300);
-            }, 3000);
-        }
-
-        function handleSelection() {
-            const site = siteSelector.value;
-            const job = jobSelector.value;
-
-            if (!site || !job) {
-                showToast("Pilih lokasi dan jenis pekerjaan terlebih dahulu!");
-                return;
-            }
-
-            const url = links[job]?.[site];
-            if (!url) {
-                showToast("Link untuk pilihan ini tidak ditemukan. Harap hubungi administrator.");
-                return;
-            }
-
-            selectedURL = url;
-
-            const jobLabel = jobSelector.selectedOptions[0].text;
-            const siteLabel = siteSelector.selectedOptions[0].text;
-
-            confirmText.textContent = `Anda akan membuka "${jobLabel}" untuk "${siteLabel}". Lanjutkan?`;
-            confirmModal.classList.remove("hidden");
-            confirmModal.classList.add("flex");
-            modalContent.classList.remove("animate-fade-out-scale");
-            modalContent.classList.add("animate-fade-in-scale");
-        }
-
-        function closeModal() {
-            modalContent.classList.remove("animate-fade-in-scale");
-            modalContent.classList.add("animate-fade-out-scale");
-
-            setTimeout(() => {
-                confirmModal.classList.add("hidden");
-                confirmModal.classList.remove("flex");
-            }, 300);
-        }
-
-        function proceedToLink() {
-            window.open(selectedURL, "_blank");
-            closeModal();
-        }
-    </script>
+<body>
+<div class="wrap" id="beranda">
+<header class="nav" aria-label="Navigasi utama">
+  <a class="brand" href="#beranda" aria-label="Beranda Portal PLTD Selat Kapuas"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M18.8 2 5.5 19h11L13.2 30 27 12.7H16.6L18.8 2Z" fill="currentColor"/></svg></span><span class="brand-details"><strong>PLTD Selat Kapuas<span style="color:#15a892">.</span></strong><span>OPERATIONS & MAINTENANCE PORTAL</span></span></a>
+  <nav class="nav-right" aria-label="Menu navigasi"><a href="#laporan">Form Laporan</a><a href="#data">Data & Dokumentasi</a><span class="unit-badge" title="Lokasi: PLTD Selat Kapuas"><i aria-hidden="true"></i> 1 LOKASI AKTIF</span></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-content">
+    <span class="eyebrow">Operational Workspace</span>
+    <h1 id="hero-heading">Satu portal untuk<br><em>operasional yang tertata.</em></h1>
+    <p>Akses seluruh formulir monitoring, laporan unit, pemeriksaan berkala, dan dokumentasi PLTD Selat Kapuas dengan lebih mudah.</p>
+    <div class="hero-meta"><span class="meta-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 20h18M5 20V10l7-6 7 6v10M9 20v-6h6v6"/></svg> PLTD SELAT KAPUAS</span><span class="meta-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg> AKSES CEPAT</span></div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 440 300" fill="none" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="40" y1="20" x2="390" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7C87" stop-opacity=".32"/><stop offset="1" stop-color="#0B2139" stop-opacity=".7"/></linearGradient><linearGradient id="g2" x1="130" x2="430" y1="165" y2="165" gradientUnits="userSpaceOnUse"><stop stop-color="#56EDCC"/><stop offset="1" stop-color="#267B8F"/></linearGradient></defs>
+    <circle cx="280" cy="149" r="119" stroke="#66D8CA" stroke-opacity=".16" stroke-width="1.3" stroke-dasharray="6 9"/>
+    <circle cx="280" cy="149" r="91" stroke="#66D8CA" stroke-opacity=".18" stroke-width="1.2"/><circle cx="280" cy="149" r="67" fill="#0C2E42" stroke="#67DCC6" stroke-opacity=".32" stroke-width="1.5"/>
+    <path d="M280 97V78M280 220v-19M209 149h-19M370 149h-19" stroke="#69F2D5" stroke-opacity=".55" stroke-width="2"/>
+    <g transform="translate(223 87)" stroke="url(#g2)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M68 0 19 68h39l-18 65 57-78H58L68 0Z"/></g>
+    <path d="M110 179H48l-25 26M340 61V21l32-18M365 236h31l28 19M135 65h-41L70 42" stroke="#5ECFCA" stroke-opacity=".38" stroke-width="2"/>
+    <circle cx="25" cy="205" r="5" fill="#59E8C9" class="blink"/><circle cx="70" cy="42" r="5" fill="#59E8C9"/><circle cx="372" cy="3" r="5" fill="#59E8C9" class="blink"/><circle cx="424" cy="255" r="5" fill="#59E8C9"/>
+    <path d="M33 272h380" stroke="#74B8B7" stroke-opacity=".25"/><g stroke="#6FC6BF" stroke-opacity=".23"><path d="M50 263V225l20-20v58M80 263v-40l25-15v55M330 263v-30l25-17 28 17v30"/><path d="M35 263H410"/></g>
+    <g fill="url(#g1)" stroke="#71C1BA" stroke-opacity=".36" stroke-width="1.5"><rect x="111" y="180" width="79" height="84" rx="5"/><rect x="132" y="157" width="37" height="23" rx="4"/><rect x="195" y="197" width="41" height="67" rx="5"/><rect x="246" y="179" width="55" height="85" rx="5"/><rect x="311" y="195" width="46" height="69" rx="5"/></g>
+    <g stroke="#66D7C5" stroke-opacity=".3"><path d="M122 196h56M122 209h56M122 222h56M257 195h33M257 207h33M257 219h33M320 210h27M320 224h27"/></g>
+    <path d="M119 246h68M252 245h44M315 245h37" stroke="#6DE5D1" stroke-opacity=".68" stroke-width="3"/>
+  </svg>
+</section>
+<section id="laporan" aria-labelledby="laporan-heading">
+  <div class="intro-row"><div><div class="section-kicker">Input & Pemeriksaan</div><h2 id="laporan-heading">Form Laporan Operasional</h2><p>Pilih jenis pekerjaan. Formulir akan dibuka di tab baru.</p></div><div class="section-num">04 FORM TERSEDIA</div></div>
+  <div class="grid">
+    <a class="service-card" href="https://docs.google.com/forms/d/e/1FAIpQLSd1oxoMfhbO7vNFCfFJtdz_O2gT6pNBhdBdbkaX2IVOciRQQQ/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" aria-label="Buka Daily Report Unit di Google Forms (tab baru)" style="--accent:#109c87;--iconbg:#e4f8f2"><div class="card-head"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5V2m6 1.5V2M8.5 9h7m-7 4h7m-7 4h4"/></svg></span><span class="card-chip">HARIAN</span></div><h3>Daily Report Unit</h3><p>Formulir pencatatan laporan operasional unit setiap hari.</p><div class="card-bottom"><span>Buka Google Form</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M9 5h10v10"/></svg></span></div></a>
+    <a class="service-card" href="https://docs.google.com/forms/d/e/1FAIpQLSf1QbmEz4s4a22a1m_AAaEf4I_vA91WxZnNFbDsPSuSRbqAng/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" aria-label="Buka Daily Monitoring BBM dan kWh di Google Forms (tab baru)" style="--accent:#3184b5;--iconbg:#e8f3fb"><div class="card-head"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 7 12h5l-1 9 7-12h-5l-1-6Z"/><path d="M3 18h3m12 0h3"/></svg></span><span class="card-chip">HARIAN</span></div><h3>Daily Monitoring<br>BBM &amp; kWh</h3><p>Pemantauan pemakaian BBM dan energi listrik harian.</p><div class="card-bottom"><span>Buka Google Form</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M9 5h10v10"/></svg></span></div></a>
+    <a class="service-card" href="https://docs.google.com/forms/d/e/1FAIpQLSfLGFiWEP59Sfd-xdC_Ez-x1E_88VkZaDYqaBtyx0eEvsUI-Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" aria-label="Buka Weekly Check Temperature di Google Forms (tab baru)" style="--accent:#c38a40;--iconbg:#fff5e7"><div class="card-head"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5V6a3 3 0 0 1 6 0v8.5a5 5 0 1 1-6 0Z"/><path d="M12 10v8m0 0a2 2 0 0 1 0-4"/></svg></span><span class="card-chip">MINGGUAN</span></div><h3>Weekly Check<br>Temperature</h3><p>Pemeriksaan dan pencatatan temperatur secara berkala.</p><div class="card-bottom"><span>Buka Google Form</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M9 5h10v10"/></svg></span></div></a>
+    <a class="service-card" href="https://docs.google.com/forms/d/e/1FAIpQLSdPT_5H2lHTEnRKtnbt-klh9uSO6-150sz4O7cwsOHZoCpK9Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" aria-label="Buka formulir Penerimaan BBM di Google Forms (tab baru)" style="--accent:#9274b5;--iconbg:#f4eefb"><div class="card-head"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h12v14H4V8ZM7 9h6M7 13h6M16 10h2l3 3v6h-5"/><circle cx="8" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></span><span class="card-chip">PENERIMAAN</span></div><h3>Penerimaan BBM</h3><p>Formulir penerimaan dan dokumentasi bahan bakar yang masuk.</p><div class="card-bottom"><span>Buka Google Form</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M9 5h10v10"/></svg></span></div></a>
+  </div>
+</section>
+<section id="data" aria-labelledby="data-heading">
+  <div class="intro-row"><div><div class="section-kicker">Rekap & Arsip</div><h2 id="data-heading">Data &amp; Dokumentasi</h2><p>Akses hasil pencatatan dan arsip foto dalam satu tempat.</p></div><div class="section-num">02 AKSES TERSEDIA</div></div>
+  <div class="resources">
+    <a class="utility" href="https://docs.google.com/spreadsheets/d/1N9h2mRTl3e3kdAW7Ix8c7zo5NXq_ZdeYqYPfgXMiGaY/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Buka View Database di Google Sheets (tab baru)"><span class="utility-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M10 3v18M16 9v12"/></svg></span><span class="utility-copy"><span class="tiny">Google Sheets</span><h3>View Database</h3><p>Lihat rekap dan data laporan yang telah dicatat.</p></span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M9 5h10v10"/></svg></span></a>
+    <a class="utility" href="https://drive.google.com/drive/folders/1cM93sP5IrRrQsQ_fZ05x6ZaoaJV8sgBh?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Lihat Foto di Google Drive (tab baru)"><span class="utility-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m3 17 5-4 4 3 3.5-4L21 17"/></svg></span><span class="utility-copy"><span class="tiny">Google Drive</span><h3>Lihat Foto</h3><p>Lihat folder dokumentasi foto kegiatan operasional.</p></span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M9 5h10v10"/></svg></span></a>
+  </div>
+</section>
+<aside class="notice" aria-label="Informasi akses"><span class="notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.2"/></svg></span><div><strong>Informasi akses</strong><p>Semua tombol mengarah langsung ke formulir atau folder Google yang sudah ditentukan. Jika muncul permintaan login atau pesan tidak memiliki izin, gunakan akun Google yang diberi akses oleh pengelola.</p></div></aside>
+</main>
+<footer class="footer"><span>© <span id="year">2026</span> PLTD Selat Kapuas · Portal Operasional</span><span>Dirancang untuk akses laporan yang lebih praktis · <a href="#beranda">Kembali ke atas ↑</a></span></footer>
+</div>
+<script>document.getElementById('year').textContent = String(new Date().getFullYear());</script>
 </body>
 </html>
